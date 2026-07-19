@@ -1,0 +1,7 @@
+youtube-transcript-api>=0.6.2
+yt-dlp>=2024.7.0
+openai-whisper>=20240930
+openai>=1.0.0
+langdetect>=1.0.9
+pydantic>=2.0.0
+python-dotenv>=1.0.0
