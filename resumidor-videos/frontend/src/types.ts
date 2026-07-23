@@ -32,4 +32,9 @@ interface SummaryBlock {
   timestamp?: string;
 }
 
-export type { TaskStatus, TaskInfo, SummaryResult, VideoSummary, SummaryBlock };
+interface ClipInfo {
+  videoId: string;
+  start: number;
+}
+
+export type { TaskStatus, TaskInfo, SummaryResult, VideoSummary, SummaryBlock, ClipInfo };

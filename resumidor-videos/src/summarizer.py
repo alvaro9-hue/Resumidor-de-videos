@@ -83,14 +83,15 @@ def _call_openrouter(messages: list[dict], retries: int = MAX_RETRIES) -> dict |
                 "temperature": 0.3,
                 "max_tokens": 8192,
             }
-            try:
-                kwargs["response_format"] = {"type": "json_object"}
-            except Exception:
-                pass
 
             response = client.chat.completions.create(**kwargs)
-            content = response.choices[0].message.content.strip()
-            content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+            content = response.choices[0].message.content
+
+            if content is None:
+                finish = response.choices[0].finish_reason
+                raise ValueError(f"respuesta vacía (finish_reason: {finish})")
+
+            content = content.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
             return json.loads(content)
         except Exception as e:
             print(f"    [RETRY {attempt + 1}/{retries}] Error: {e}")

@@ -47,9 +47,8 @@ export default function App() {
     setResult(null);
     setTask(null);
     try {
-      const info = await startTask(urls);
-      setTask(info);
-      pollTask(info.task_id);
+      const { task_id } = await startTask(urls);
+      pollTask(task_id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error desconocido");
     }
